@@ -9,11 +9,21 @@ interface StubElement {
   tagName: string
   attrs: Record<string, string>
   children: StubElement[]
+  setAttribute(name: string, value: string): void
+  appendChild(child: StubElement): void
+  querySelector(selector: string): StubElement | null
 }
 function makeDoc() {
-  const head: StubElement = { tagName: 'head', attrs: {}, children: [] }
+  const head = createElement('head')
   function createElement(tagName: string): StubElement {
-    return { tagName: tagName.toLowerCase(), attrs: {}, children: [] }
+    return {
+      tagName: tagName.toLowerCase(),
+      attrs: {},
+      children: [],
+      setAttribute(name, value) { this.attrs[name] = value },
+      appendChild(child) { this.children.push(child) },
+      querySelector(selector) { return querySelector(selector) },
+    }
   }
   function querySelector(selector: string): StubElement | null {
     // supports: 'link[rel="canonical"]', 'meta[name="x"]', 'meta[property="x"]'

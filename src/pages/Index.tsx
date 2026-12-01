@@ -282,6 +282,10 @@ export default function Index() {
                     <img
                       src={article.featuredImage}
                       alt={article.title}
+                      onError={(event) => {
+                        event.currentTarget.onerror = null
+                        event.currentTarget.src = '/og-image.png'
+                      }}
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />

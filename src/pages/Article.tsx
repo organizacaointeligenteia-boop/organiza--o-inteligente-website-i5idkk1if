@@ -9,6 +9,7 @@ import { getArticleBySlug, getArticlesList, type Article } from '@/services/arti
 import { formatDateBr, getEditorialUpdatedDate } from '@/lib/dateUtils'
 import { useToast } from '@/hooks/use-toast'
 import { cn } from '@/lib/utils'
+import { sanitizeArticleHtml } from '@/lib/articleHtml'
 import {
   ArrowLeft,
   Share2,
@@ -28,7 +29,7 @@ export default function ArticlePage() {
 
   usePageTitle(article?.title || 'Carregando...')
   usePageMeta({
-    path: article ? `/blog/${article.slug}` : undefined,
+    path: slug ? `/blog/${slug}` : undefined,
     description: article?.excerpt,
   })
 
@@ -50,7 +51,7 @@ export default function ArticlePage() {
 
   const contentWithIds = useMemo(() => {
     if (!article?.content) return ''
-    return article.content.replace(/<h([23])([^>]*)>(.*?)<\/h\1>/g, (match, level, attrs, text) => {
+    return sanitizeArticleHtml(article.content).replace(/<h([23])([^>]*)>(.*?)<\/h\1>/g, (match, level, attrs, text) => {
       const id = text
         .replace(/<[^>]+>/g, '')
         .toLowerCase()
@@ -60,9 +61,9 @@ export default function ArticlePage() {
   }, [article?.content])
 
   const toc = useMemo(() => {
-    if (!article?.content) return []
+    if (!contentWithIds) return []
     const regex = /<h([23])[^>]*>(.*?)<\/h\1>/g
-    const matches = [...article.content.matchAll(regex)]
+    const matches = [...contentWithIds.matchAll(regex)]
     return matches.map((m) => ({
       level: m[1],
       text: m[2].replace(/<[^>]+>/g, ''),
@@ -71,7 +72,7 @@ export default function ArticlePage() {
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-'),
     }))
-  }, [article?.content])
+  }, [contentWithIds])
 
   if (article === undefined)
     return (
@@ -149,6 +150,10 @@ export default function ArticlePage() {
           <img
             src={article.featuredImage}
             alt={article.title}
+            onError={(event) => {
+              event.currentTarget.onerror = null
+              event.currentTarget.src = '/og-image.png'
+            }}
             className="w-full h-full object-cover"
           />
         </div>
@@ -166,7 +171,11 @@ export default function ArticlePage() {
               {article.excerpt}
             </p>
           )}
-          <div dangerouslySetInnerHTML={{ __html: contentWithIds }} />
+          {contentWithIds ? (
+            <div dangerouslySetInnerHTML={{ __html: contentWithIds }} />
+          ) : (
+            <p>O texto completo está temporariamente indisponível. Volte em instantes.</p>
+          )}
         </div>
 
         {toc.length > 0 && (
@@ -247,6 +256,10 @@ export default function ArticlePage() {
                     <img
                       src={rel.featuredImage}
                       alt={rel.title}
+                      onError={(event) => {
+                        event.currentTarget.onerror = null
+                        event.currentTarget.src = '/og-image.png'
+                      }}
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />

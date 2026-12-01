@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
 import pb from '@/lib/pocketbase/client'
+import { isAdminUser } from '@/lib/adminAccess'
 
 interface AuthContextType {
   user: any
   currentUser: any
   isAuthenticated: boolean
-  signUp: (email: string, password: string, name?: string) => Promise<{ error: any }>
   signIn: (email: string, password: string) => Promise<{ error: any }>
   signOut: () => void
   loading: boolean
@@ -43,19 +43,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [])
 
-  const signUp = async (email: string, password: string, name?: string) => {
-    try {
-      await pb.collection('users').create({ email, password, passwordConfirm: password, name })
-      await pb.collection('users').authWithPassword(email, password)
-      return { error: null }
-    } catch (error) {
-      return { error }
-    }
-  }
-
   const signIn = async (email: string, password: string) => {
     try {
       await pb.collection('users').authWithPassword(email, password)
+      if (!isAdminUser(pb.authStore.record)) {
+        pb.authStore.clear()
+        return { error: new Error('Acesso administrativo não autorizado') }
+      }
       return { error: null }
     } catch (error) {
       return { error }
@@ -68,7 +62,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <AuthContext.Provider
-      value={{ user, currentUser: user, isAuthenticated, signUp, signIn, signOut, loading }}
+      value={{ user, currentUser: user, isAuthenticated, signIn, signOut, loading }}
     >
       {children}
     </AuthContext.Provider>

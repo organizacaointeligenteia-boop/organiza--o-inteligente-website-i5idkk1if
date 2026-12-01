@@ -1,3 +1,11 @@
+const requireConfiguredAdminForArticleCreate = (e) => {
+  // Existing production administrator. The record ID is an identifier, not a credential.
+  if (!e.auth || e.auth.get('id') !== 'g6me0ls5dg1g92f' || !e.auth.get('verified')) {
+    throw new ForbiddenError('Acesso administrativo não autorizado')
+  }
+  return e.next()
+}
+
 routerAdd(
   'POST',
   '/backend/v1/articles/create',
@@ -19,4 +27,5 @@ routerAdd(
     return e.json(200, record)
   },
   $apis.requireAuth(),
+  requireConfiguredAdminForArticleCreate,
 )

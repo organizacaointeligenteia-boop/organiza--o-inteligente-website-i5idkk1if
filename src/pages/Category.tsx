@@ -56,6 +56,10 @@ export default function Category({ title }: Props) {
                 <img
                   src={article.featuredImage}
                   alt={article.title}
+                  onError={(event) => {
+                    event.currentTarget.onerror = null
+                    event.currentTarget.src = '/og-image.png'
+                  }}
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                 />
               )}
