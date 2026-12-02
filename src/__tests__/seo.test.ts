@@ -20,9 +20,15 @@ function makeDoc() {
       tagName: tagName.toLowerCase(),
       attrs: {},
       children: [],
-      setAttribute(name, value) { this.attrs[name] = value },
-      appendChild(child) { this.children.push(child) },
-      querySelector(selector) { return querySelector(selector) },
+      setAttribute(name, value) {
+        this.attrs[name] = value
+      },
+      appendChild(child) {
+        this.children.push(child)
+      },
+      querySelector(selector) {
+        return querySelector(selector)
+      },
     }
   }
   function querySelector(selector: string): StubElement | null {

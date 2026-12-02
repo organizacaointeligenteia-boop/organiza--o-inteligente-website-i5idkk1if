@@ -3,7 +3,10 @@ import { usePageMeta } from '@/hooks/use-page-meta'
 
 export default function Terms() {
   usePageTitle('Termos de Uso')
-  usePageMeta({ path: '/termos', description: 'Condições de uso dos conteúdos e materiais da Organização Inteligente.' })
+  usePageMeta({
+    path: '/termos',
+    description: 'Condições de uso dos conteúdos e materiais da Organização Inteligente.',
+  })
 
   return (
     <div className="max-w-3xl mx-auto space-y-8 animate-fade-in py-8">

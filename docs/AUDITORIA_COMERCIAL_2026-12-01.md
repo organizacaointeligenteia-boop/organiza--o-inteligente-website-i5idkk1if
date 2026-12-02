@@ -4,14 +4,14 @@ Data: 01/12/2026. Escopo: site existente `organizeinteligente.com.br`, projeto G
 
 ## Diagnóstico confirmado
 
-| Área | Evidência | Situação |
-| --- | --- | --- |
-| Oferta | Site público e página do Kit no ar; preço anunciado R$ 29,90 à vista; CTA aponta para `pay.kiwify.com.br/cS6LHAp` | Fluxo de entrada ativo |
-| Checkout | Link abre checkout Kiwify com Pix, cartão e boleto; produto correto ativo por R$ 29,90 | Pagamento real não executado nesta auditoria |
-| Entrega | Produto Kiwify `971a9ed0-ab9f-11f1-94f2-15de09340188` vinculado à área de membros; aula com vídeo de 1min12s, PDF de 4,18 MB e apresentação de 10,42 MB publicados | Configuração e arquivos confirmados; acesso efetivo do comprador e email de entrega não homologados |
-| PDF | Cópia baixada da Kiwify confere byte a byte com o arquivo local (SHA-256 `f29a9159740cdd4f5a957e1e9860135ceadaaac6e2c79fa01289c553e5730961`); 26 páginas | Conteúdo entregue corresponde ao material existente |
-| Backend | Skip Cloud ativo, cinco coleções, 18 artigos, 14 inscritos, um usuário administrador, 10 rotas de API | Cadastro público de usuários e gravação direta de leads estavam abertos; regras restringidas nesta sessão |
-| Código | Export atual do GoSkip v0.0.75 e checkout GitHub têm os mesmos arquivos-fonte (diferenças apenas de metadados de versão) | Correções implementadas em worktree separado; editor GoSkip não sincroniza automaticamente com o GitHub |
+| Área     | Evidência                                                                                                                                                          | Situação                                                                                                  |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| Oferta   | Site público e página do Kit no ar; preço anunciado R$ 29,90 à vista; CTA aponta para `pay.kiwify.com.br/cS6LHAp`                                                  | Fluxo de entrada ativo                                                                                    |
+| Checkout | Link abre checkout Kiwify com Pix, cartão e boleto; produto correto ativo por R$ 29,90                                                                             | Pagamento real não executado nesta auditoria                                                              |
+| Entrega  | Produto Kiwify `971a9ed0-ab9f-11f1-94f2-15de09340188` vinculado à área de membros; aula com vídeo de 1min12s, PDF de 4,18 MB e apresentação de 10,42 MB publicados | Configuração e arquivos confirmados; acesso efetivo do comprador e email de entrega não homologados       |
+| PDF      | Cópia baixada da Kiwify confere byte a byte com o arquivo local (SHA-256 `f29a9159740cdd4f5a957e1e9860135ceadaaac6e2c79fa01289c553e5730961`); 26 páginas           | Conteúdo entregue corresponde ao material existente                                                       |
+| Backend  | Skip Cloud ativo, cinco coleções, 18 artigos, 14 inscritos, um usuário administrador, 10 rotas de API                                                              | Cadastro público de usuários e gravação direta de leads estavam abertos; regras restringidas nesta sessão |
+| Código   | Export atual do GoSkip v0.0.75 e checkout GitHub têm os mesmos arquivos-fonte (diferenças apenas de metadados de versão)                                           | Correções implementadas em worktree separado; editor GoSkip não sincroniza automaticamente com o GitHub   |
 
 ## Problemas encontrados e correções
 

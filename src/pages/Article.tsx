@@ -51,13 +51,16 @@ export default function ArticlePage() {
 
   const contentWithIds = useMemo(() => {
     if (!article?.content) return ''
-    return sanitizeArticleHtml(article.content).replace(/<h([23])([^>]*)>(.*?)<\/h\1>/g, (match, level, attrs, text) => {
-      const id = text
-        .replace(/<[^>]+>/g, '')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-      return `<h${level}${attrs} id="${id}" class="scroll-mt-24">${text}</h${level}>`
-    })
+    return sanitizeArticleHtml(article.content).replace(
+      /<h([23])([^>]*)>(.*?)<\/h\1>/g,
+      (match, level, attrs, text) => {
+        const id = text
+          .replace(/<[^>]+>/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+        return `<h${level}${attrs} id="${id}" class="scroll-mt-24">${text}</h${level}>`
+      },
+    )
   }, [article?.content])
 
   const toc = useMemo(() => {

@@ -3,7 +3,10 @@ import { usePageMeta } from '@/hooks/use-page-meta'
 
 export default function Privacy() {
   usePageTitle('Política de Privacidade')
-  usePageMeta({ path: '/privacidade', description: 'Saiba como a Organização Inteligente trata os dados recebidos pelo site.' })
+  usePageMeta({
+    path: '/privacidade',
+    description: 'Saiba como a Organização Inteligente trata os dados recebidos pelo site.',
+  })
 
   return (
     <div className="max-w-3xl mx-auto space-y-8 animate-fade-in py-8">
