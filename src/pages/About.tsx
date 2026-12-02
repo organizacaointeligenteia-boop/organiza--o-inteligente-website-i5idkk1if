@@ -24,8 +24,8 @@ export default function About() {
 
       <div className="aspect-video rounded-2xl overflow-hidden bg-muted">
         <img
-          src="https://img.usecurling.com/p/1200/600?q=teamwork&dpr=2"
-          alt="Equipe trabalhando"
+          src="/og-image.png"
+          alt="Organização Inteligente: organize sua rotina e execute o que importa"
           className="w-full h-full object-cover"
         />
       </div>

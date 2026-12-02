@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { usePageTitle } from '@/hooks/use-page-title'
+import { usePageMeta } from '@/hooks/use-page-meta'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Button } from '@/components/ui/button'
@@ -47,6 +48,7 @@ import {
 
 export default function Admin() {
   usePageTitle('Administração')
+  usePageMeta({ path: '/admin', robots: 'noindex,nofollow' })
   const { signOut } = useAuth()
   const { toast } = useToast()
 

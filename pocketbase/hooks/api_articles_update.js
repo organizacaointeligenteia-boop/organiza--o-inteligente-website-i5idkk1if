@@ -1,3 +1,10 @@
+const requireConfiguredAdminForArticleUpdate = (e) => {
+  if (!e.auth || e.auth.get('id') !== 'g6me0ls5dg1g92f' || !e.auth.get('verified')) {
+    throw new ForbiddenError('Acesso administrativo não autorizado')
+  }
+  return e.next()
+}
+
 routerAdd(
   'PUT',
   '/backend/v1/articles/{id}/update',
@@ -19,4 +26,5 @@ routerAdd(
     return e.json(200, record)
   },
   $apis.requireAuth(),
+  requireConfiguredAdminForArticleUpdate,
 )

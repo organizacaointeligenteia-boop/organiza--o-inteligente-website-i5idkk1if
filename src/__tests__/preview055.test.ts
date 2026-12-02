@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { sanitizeUtmForSubmission } from '../lib/utm'
@@ -11,6 +11,13 @@ describe('Preview 0.0.55 Requirements: Atribuição UTM Diagnóstico e RD Statio
   )
 
   beforeEach(() => {
+    const values = new Map<string, string>()
+    vi.stubGlobal('sessionStorage', {
+      clear: () => values.clear(),
+      getItem: (key: string) => values.get(key) ?? null,
+      setItem: (key: string, value: string) => values.set(key, value),
+      removeItem: (key: string) => values.delete(key),
+    })
     sessionStorage.clear()
   })
 

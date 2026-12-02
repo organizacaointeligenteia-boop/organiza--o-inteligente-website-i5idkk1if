@@ -160,8 +160,8 @@ export default function FreeTools() {
                     {file ? getDownloadLabel(file) : 'Baixar PDF'}
                   </a>
                 ) : (
-                  <Button className="w-full gap-2" onClick={scrollToNewsletter}>
-                    <DownloadIcon className="h-4 w-4" /> Baixar PDF
+                  <Button className="w-full gap-2" disabled>
+                    Arquivo indisponível
                   </Button>
                 )}
               </CardFooter>

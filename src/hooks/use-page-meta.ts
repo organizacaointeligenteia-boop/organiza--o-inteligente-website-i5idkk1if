@@ -1,12 +1,13 @@
 import { useEffect } from 'react'
 
 export const BASE_URL = 'https://organizeinteligente.com.br'
-export const DEFAULT_IMAGE = '/og-image.png'
+export const DEFAULT_IMAGE = `${BASE_URL}/og-image.png`
 
 export interface UsePageMetaOptions {
   path?: string
   description?: string
   image?: string
+  robots?: string
 }
 
 /**
@@ -54,7 +55,7 @@ function upsertCanonical(head: HTMLHeadElement, href: string) {
  * the SPA simply overwrites them on the next call.
  */
 export function applyPageMeta(options: UsePageMetaOptions = {}) {
-  const { path, description, image } = options
+  const { path, description, image, robots = 'index,follow' } = options
   const head = document.head
   if (!head) return
 
@@ -63,6 +64,7 @@ export function applyPageMeta(options: UsePageMetaOptions = {}) {
   const title = document.title
 
   upsertCanonical(head, canonical)
+  upsertMeta(head, 'meta[name="robots"]', 'name', 'robots', robots)
 
   if (description) {
     upsertMeta(head, 'meta[name="description"]', 'name', 'description', description)
@@ -89,9 +91,9 @@ export function applyPageMeta(options: UsePageMetaOptions = {}) {
  * `document.title`. Tags are left in place on unmount (SPA keeps them).
  */
 export function usePageMeta(options: UsePageMetaOptions = {}) {
-  const { path, description, image } = options
+  const { path, description, image, robots } = options
 
   useEffect(() => {
-    applyPageMeta({ path, description, image })
-  }, [path, description, image])
+    applyPageMeta({ path, description, image, robots })
+  }, [path, description, image, robots])
 }
