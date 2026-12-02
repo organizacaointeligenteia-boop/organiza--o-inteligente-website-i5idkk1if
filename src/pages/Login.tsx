@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { usePageTitle } from '@/hooks/use-page-title'
+import { usePageMeta } from '@/hooks/use-page-meta'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
@@ -11,6 +12,7 @@ import { getErrorMessage } from '@/lib/pocketbase/errors'
 
 export default function Login() {
   usePageTitle('Login')
+  usePageMeta({ path: '/login', robots: 'noindex,nofollow' })
   const { signIn } = useAuth()
   const navigate = useNavigate()
   const { toast } = useToast()
@@ -69,12 +71,6 @@ export default function Login() {
               {loading ? 'Entrando...' : 'Entrar'}
             </Button>
           </form>
-          <div className="mt-4 text-center text-sm">
-            Não tem uma conta?{' '}
-            <Link to="/signup" className="text-primary hover:underline">
-              Criar conta
-            </Link>
-          </div>
         </CardContent>
       </Card>
     </div>

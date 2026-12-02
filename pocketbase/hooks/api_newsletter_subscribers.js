@@ -1,3 +1,10 @@
+const requireConfiguredAdminForSubscriberList = (e) => {
+  if (!e.auth || e.auth.get('id') !== 'g6me0ls5dg1g92f' || !e.auth.get('verified')) {
+    throw new ForbiddenError('Acesso administrativo não autorizado')
+  }
+  return e.next()
+}
+
 routerAdd(
   'GET',
   '/backend/v1/newsletter/subscribers',
@@ -6,4 +13,5 @@ routerAdd(
     return e.json(200, { items: result })
   },
   $apis.requireAuth(),
+  requireConfiguredAdminForSubscriberList,
 )

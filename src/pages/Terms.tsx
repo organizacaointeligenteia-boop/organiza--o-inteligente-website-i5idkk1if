@@ -1,7 +1,9 @@
 import { usePageTitle } from '@/hooks/use-page-title'
+import { usePageMeta } from '@/hooks/use-page-meta'
 
 export default function Terms() {
   usePageTitle('Termos de Uso')
+  usePageMeta({ path: '/termos', description: 'Condições de uso dos conteúdos e materiais da Organização Inteligente.' })
 
   return (
     <div className="max-w-3xl mx-auto space-y-8 animate-fade-in py-8">
@@ -60,7 +62,7 @@ export default function Terms() {
         <div>
           <h2 className="text-xl font-bold mb-2">5. Limitação de Responsabilidade</h2>
           <p className="text-muted-foreground leading-relaxed">
-            O conteúdo deste site não substite orientação profissional especializada. Para decisões
+            O conteúdo deste site não substitui orientação profissional especializada. Para decisões
             financeiras, jurídicas ou de saúde, consulte um profissional qualificado. A Organização
             Inteligente não se responsabiliza por decisões tomadas com base exclusivamente no
             conteúdo publicado.

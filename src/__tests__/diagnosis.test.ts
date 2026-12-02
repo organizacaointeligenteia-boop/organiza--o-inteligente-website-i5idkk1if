@@ -38,7 +38,7 @@ function runDiagnosisHook(
 
   // Sentinel dry-run
   if (email === 'diagnostic-check@invalid.local') {
-    return { status: 200, json: { success: true, consentReceived: true, dryRun: true } }
+    return { status: 200, json: { success: true, consentReceived: true, dryRun: true }, rdSentPayload: null }
   }
 
   const sanitizeUtmParam = (val: unknown): string => {

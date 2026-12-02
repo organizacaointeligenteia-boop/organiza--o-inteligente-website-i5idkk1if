@@ -119,8 +119,11 @@ export default function Contact() {
             </div>
 
             <Button type="submit" className="w-full" disabled={loading} size="lg">
-              {loading ? 'Abrindo...' : 'Enviar Mensagem'}
+              {loading ? 'Abrindo...' : 'Abrir no meu e-mail'}
             </Button>
+            <p className="text-sm text-muted-foreground">
+              Seu aplicativo de e-mail abrirá com a mensagem pronta. Confirme o envio por lá.
+            </p>
           </form>
         </div>
       </div>

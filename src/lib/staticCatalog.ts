@@ -27,7 +27,7 @@ const staticDownloads: StaticDownload[] = [
     title: 'Planilha de Hábitos - 8 Semanas',
     description:
       'Planilha editável para criar até 6 hábitos, registrar 8 semanas e acompanhar consistência com painel e gráficos.',
-    downloadCount: 2,
+    downloadCount: 0,
     label: 'Baixar planilha',
     file: 'planilha-habitos-8-semanas.xlsx',
     mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -40,7 +40,7 @@ const staticDownloads: StaticDownload[] = [
     title: 'Ebook: O Guia da Mente Organizada',
     description:
       'Guia prático de 41 páginas com método de organização, exercícios e plano de 30 dias.',
-    downloadCount: 187,
+    downloadCount: 0,
     label: 'Baixar e-book',
     file: 'guia-da-mente-organizada.pdf',
     mime: 'application/pdf',
@@ -53,7 +53,7 @@ const staticDownloads: StaticDownload[] = [
     title: 'Controle de Hábitos Mensal',
     description:
       'Planilha editável para acompanhar até 12 hábitos, com metas mensais, validações, consistência automática, relatório e gráficos.',
-    downloadCount: 422,
+    downloadCount: 0,
     label: 'Baixar planilha',
     file: 'controle-habitos-mensal.xlsx',
     mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -66,7 +66,7 @@ const staticDownloads: StaticDownload[] = [
     title: 'Planejamento Semanal Inteligente',
     description:
       'Planner reutilizável de 15 páginas com sistema de 5 passos, mapa semanal, blocos de tempo e revisão.',
-    downloadCount: 316,
+    downloadCount: 0,
     label: 'Baixar planner',
     file: 'planejamento-semanal-inteligente.pdf',
     mime: 'application/pdf',
@@ -79,7 +79,7 @@ const staticDownloads: StaticDownload[] = [
     title: 'Checklist da Rotina Matinal Ideal',
     description:
       'Guia imprimível de 12 páginas com 4 pilares, versões de 5, 15 e 30 minutos e desafio de 14 dias.',
-    downloadCount: 502,
+    downloadCount: 0,
     label: 'Baixar checklist',
     file: 'checklist-rotina-matinal-ideal.pdf',
     mime: 'application/pdf',

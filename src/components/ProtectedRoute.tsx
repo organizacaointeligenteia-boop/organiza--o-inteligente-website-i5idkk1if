@@ -1,8 +1,9 @@
 import { Navigate, Outlet } from 'react-router-dom'
 import { useAuth } from '@/hooks/use-auth'
+import { isAdminUser } from '@/lib/adminAccess'
 
 export const ProtectedRoute = () => {
-  const { isAuthenticated, loading } = useAuth()
+  const { isAuthenticated, currentUser, loading } = useAuth()
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
@@ -10,5 +11,5 @@ export const ProtectedRoute = () => {
       </div>
     )
   }
-  return isAuthenticated ? <Outlet /> : <Navigate to="/login" />
+  return isAuthenticated && isAdminUser(currentUser) ? <Outlet /> : <Navigate to="/login" />
 }

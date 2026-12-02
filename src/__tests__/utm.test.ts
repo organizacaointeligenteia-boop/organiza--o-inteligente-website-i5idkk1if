@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import {
   readUtmFromQuery,
   getStoredUtm,
@@ -12,7 +12,17 @@ import {
 } from '../lib/utm'
 
 describe('UTM Helper', () => {
+  const values = new Map<string, string>()
+  const storage = {
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => { values.set(key, value) },
+    removeItem: (key: string) => { values.delete(key) },
+    clear: () => { values.clear() },
+  }
+
   beforeEach(() => {
+    vi.stubGlobal('window', { sessionStorage: storage, location: { search: '' } })
+    vi.stubGlobal('sessionStorage', storage)
     sessionStorage.clear()
   })
 
