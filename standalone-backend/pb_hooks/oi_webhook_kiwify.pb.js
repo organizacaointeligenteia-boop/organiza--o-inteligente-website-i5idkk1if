@@ -61,11 +61,24 @@ routerAdd('POST', '/api/oi/webhook/kiwify', (e) => {
       order.set('status', status)
       order.set('refunded_at', a.stamp(time))
       app.save(order)
-      for (const c of a.rows(app, 'oi_cycles', 'order={:order}', { order: order.id })) {
-        c.set('status', 'revoked')
-        c.set('revoked_at', a.stamp(time))
-        c.set('revocation_reason', status)
-        app.save(c)
+      // Revoga só os ciclos ainda não revogados, em lotes: cada save os tira do filtro.
+      let batch
+      while (
+        (batch = a.pageRows(
+          app,
+          'oi_cycles',
+          "order = {:order} && status != 'revoked'",
+          { order: order.id },
+          100,
+          0,
+        )).length
+      ) {
+        for (const c of batch) {
+          c.set('status', 'revoked')
+          c.set('revoked_at', a.stamp(time))
+          c.set('revocation_reason', status)
+          app.save(c)
+        }
       }
       result = { received: true, order_id: id, status, action: 'access_revoked' }
       return

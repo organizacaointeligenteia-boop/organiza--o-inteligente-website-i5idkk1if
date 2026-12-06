@@ -54,9 +54,21 @@ function sync(app, cycle, time) {
   }
   return cycle
 }
+// Página de registros (limit/offset), mais recentes primeiro.
+function pageRows(app, collection, filter, params, limit, offset) {
+  return app.findRecordsByFilter(collection, filter, '-created,-id', limit, offset || 0, params || {})
+}
 function current(app, member, time) {
   claim(app, member)
-  const cycles = rows(app, 'oi_cycles', 'member = {:member}', { member })
+  // Só ciclos recentes e não expurgados: o histórico purgado nunca libera acesso.
+  const cycles = pageRows(
+    app,
+    'oi_cycles',
+    "member = {:member} && status != 'purged'",
+    { member },
+    20,
+    0,
+  )
   for (const cycle of cycles) sync(app, cycle, time)
   const usable = cycles.filter((c) => ['waiting_start', 'active'].includes(c.getString('status')))
   return usable[0] || cycles[0] || null
@@ -174,6 +186,7 @@ module.exports = {
   ms,
   stamp,
   rows,
+  pageRows,
   sync,
   current,
   member,

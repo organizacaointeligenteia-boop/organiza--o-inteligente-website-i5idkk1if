@@ -337,15 +337,32 @@ function handle(e, kind) {
 function list(e) {
   const m = a.member(e),
     time = a.now(),
+    query = e.request.url.query(),
+    limit = Math.min(100, Math.max(1, parseInt(query.get('limit'), 10) || 50)),
+    offset = Math.max(0, parseInt(query.get('offset'), 10) || 0),
     items = []
-  for (const p of a.rows($app, 'oi_plans', 'member={:member}', { member: m.id })) {
-    try {
-      items.push(a.item(a.plan($app, p.id, m.id, false, time)))
-    } catch (error) {
-      if (error.status !== 403 && error.status !== 404) throw error
+  const plans = a.pageRows($app, 'oi_plans', 'member={:member}', { member: m.id }, limit, offset)
+  if (!plans.length) return e.json(200, { items, limit, offset })
+  // Uma única consulta traz os ciclos do membro; o mapa evita uma consulta por plano.
+  const cycles = new Map()
+  for (const c of $app.findRecordsByFilter('oi_cycles', 'member={:member}', '-created,-id', 0, 0, {
+    member: m.id,
+  }))
+    cycles.set(c.id, c)
+  const synced = new Set()
+  for (const p of plans) {
+    const c = cycles.get(p.getString('cycle'))
+    if (!c || p.getString('member') !== m.id) continue
+    if (!synced.has(c.id)) {
+      a.sync($app, c, time)
+      synced.add(c.id)
     }
+    const status = c.getString('status')
+    if (!['active', 'expired'].includes(status)) continue
+    if (status === 'expired' && time >= a.ms(c.getString('retention_until'))) continue
+    items.push(a.item(p))
   }
-  return e.json(200, { items })
+  return e.json(200, { items, limit, offset })
 }
 function get(e) {
   const m = a.member(e),

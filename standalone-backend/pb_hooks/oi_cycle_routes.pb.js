@@ -76,7 +76,17 @@ routerAdd(
 cronAdd('oi-retention', '* * * * *', () => {
   const a = require(__hooks + '/oi_access.js'),
     time = a.now()
+  // Só os ciclos devidos: início vencido, expiração vencida ou retenção vencida.
+  const now = a.stamp(time).replace('T', ' ')
   $app.runInTransaction((app) => {
-    for (const c of a.rows(app, 'oi_cycles', "status != 'purged'")) a.sync(app, c, time)
+    const due = a.pageRows(
+      app,
+      'oi_cycles',
+      "(status = 'waiting_start' && auto_start_at <= {:now}) || (status = 'active' && (expires_at <= {:now} || expires_at = '')) || ((status = 'expired' || status = 'revoked') && (retention_until <= {:now} || retention_until = ''))",
+      { now },
+      500,
+      0,
+    )
+    for (const c of due) a.sync(app, c, time)
   })
 })
