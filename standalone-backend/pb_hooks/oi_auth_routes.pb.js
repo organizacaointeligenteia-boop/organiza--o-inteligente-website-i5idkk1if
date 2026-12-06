@@ -13,7 +13,60 @@
  * 7. POST /api/oi/auth/update-profile -> Atualização com allowlist estrita de campos (apenas name, phone).
  */
 
+/**
+ * Rate limit do cadastro: máximo de SIGNUP_RATE_LIMIT cadastros por IP
+ * dentro de uma janela deslizante de SIGNUP_WINDOW_MS (1 hora).
+ * Mapa em memória chaveado por endereço IP (sempre new Map(), nunca objeto indexado).
+ */
+const SIGNUP_RATE_LIMIT = 5
+const SIGNUP_WINDOW_MS = 60 * 60 * 1000
+const signupAttemptsByIp = new Map()
+
+function pruneSignupAttempts(nowMs) {
+  for (const [ipKey, timestamps] of signupAttemptsByIp) {
+    const recent = timestamps.filter((ts) => nowMs - ts < SIGNUP_WINDOW_MS)
+    if (recent.length === 0) {
+      signupAttemptsByIp.delete(ipKey)
+    } else {
+      signupAttemptsByIp.set(ipKey, recent)
+    }
+  }
+}
+
+function isSignupRateLimited(ipKey) {
+  const nowMs = Date.now()
+  // Limpeza periódica: a cada 50 verificações remove entradas vencidas do mapa
+  if (signupAttemptsByIp.size > 0 && nowMs % (SIGNUP_WINDOW_MS / 10) < 50) {
+    pruneSignupAttempts(nowMs)
+  }
+  const timestamps = signupAttemptsByIp.get(ipKey) || []
+  const recent = timestamps.filter((ts) => nowMs - ts < SIGNUP_WINDOW_MS)
+  if (recent.length >= SIGNUP_RATE_LIMIT) {
+    signupAttemptsByIp.set(ipKey, recent)
+    return true
+  }
+  recent.push(nowMs)
+  signupAttemptsByIp.set(ipKey, recent)
+  return false
+}
+
 routerAdd('POST', '/api/oi/auth/signup', (e) => {
+  // Rate limit por endereço IP antes de qualquer processamento
+  let signupIp = ''
+  try {
+    signupIp = String(e.realIP() || '')
+  } catch (_) {
+    signupIp = ''
+  }
+  if (isSignupRateLimited(signupIp || 'unknown')) {
+    return e.json(429, {
+      error:
+        'Muitas tentativas de cadastro a partir deste endereço. Limite de ' +
+        SIGNUP_RATE_LIMIT +
+        ' cadastros por hora. Tente novamente mais tarde.',
+    })
+  }
+
   const body = e.requestInfo().body || {}
   const email = String(body.email || '')
     .trim()

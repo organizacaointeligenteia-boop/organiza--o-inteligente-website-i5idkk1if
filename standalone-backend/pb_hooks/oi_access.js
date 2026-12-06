@@ -56,7 +56,14 @@ function sync(app, cycle, time) {
 }
 // Página de registros (limit/offset), mais recentes primeiro.
 function pageRows(app, collection, filter, params, limit, offset) {
-  return app.findRecordsByFilter(collection, filter, '-created,-id', limit, offset || 0, params || {})
+  return app.findRecordsByFilter(
+    collection,
+    filter,
+    '-created,-id',
+    limit,
+    offset || 0,
+    params || {},
+  )
 }
 function current(app, member, time) {
   claim(app, member)
