@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { usePageTitle } from '@/hooks/use-page-title'
 import { usePageMeta } from '@/hooks/use-page-meta'
 import { Input } from '@/components/ui/input'
@@ -57,7 +57,8 @@ export default function Admin() {
   const [affiliates, setAffiliates] = useState<AffiliateLink[]>([])
   const [subscribers, setSubscribers] = useState<Subscriber[]>([])
 
-  const loadData = async () => {
+  // Stable reference: realtime subscriptions must not be recreated on every render.
+  const loadData = useCallback(async () => {
     try {
       const arts = await getArticlesList(1, 100)
       setArticles(arts.items)
@@ -74,11 +75,27 @@ export default function Admin() {
         variant: 'destructive',
       })
     }
-  }
+  }, [toast])
+
+  const adminRealtimeCollections = [
+    'articles',
+    'newsletter_subscribers',
+    'free_downloads',
+    'affiliate_links',
+  ] as const
 
   useEffect(() => {
     loadData()
-  }, [])
+    // Ends this page's realtime subscriptions when leaving the admin page.
+    return () => {
+      adminRealtimeCollections.forEach((name) => {
+        pb.collection(name)
+          .unsubscribe()
+          .catch(() => {})
+      })
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loadData])
   useRealtime('articles', loadData)
   useRealtime('newsletter_subscribers', loadData)
   useRealtime('free_downloads', loadData)
